@@ -9,7 +9,7 @@ const quartos = [
   { nome: "Chalé Araucária", pessoas: "Até 4 pessoas", preco: "R$ 780", itens: ["Lareira própria", "Cozinha pequena", "Dois ambientes"], foto: chale },
 ];
 
-export const metadata = { title: "Quartos · Pousada Lume da Serra (exemplo)" };
+export const metadata = { title: "Quartos · Pousada Lume da Serra (modelo de demonstração)" };
 
 export default function Quartos() {
   return (

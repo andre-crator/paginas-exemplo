@@ -11,8 +11,8 @@ import WhatsButton from "@/components/WhatsButton";
 import "./confeitaria.css";
 
 export const metadata: Metadata = {
-  title: "Ateliê Cacau & Neblina (exemplo) · Petrópolis",
-  description: "Exemplo de landing page com pedido de encomenda para uma confeitaria fictícia em Petrópolis.",
+  title: "Ateliê Cacau & Neblina (modelo de demonstração) · Petrópolis",
+  description: "Modelo de demonstração de landing page com encomenda para uma confeitaria em Petrópolis.",
 };
 
 const doces = [
@@ -126,7 +126,7 @@ export default function Confeitaria() {
       <footer className="cf-rodape">
         <div className="wrap">
           <p className="cf-marca">Cacau <em>&amp;</em> Neblina</p>
-          <p>Confeitaria fictícia. Página criada como exemplo de portfólio.</p>
+          <p>Modelo de demonstração de landing page. Esta confeitaria não existe.</p>
         </div>
       </footer>
     </div>

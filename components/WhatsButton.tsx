@@ -27,7 +27,7 @@ export default function WhatsButton({ label = "Falar no WhatsApp", floating = fa
           <div className="aviso-card" onClick={(e) => e.stopPropagation()}>
             <p>
               Num site de verdade, este botão abre o WhatsApp do negócio com uma
-              mensagem pronta. Como este é um exemplo, nenhum número está ligado.
+              mensagem pronta. Como este é um modelo de demonstração, nenhum número está ligado.
             </p>
             <button type="button" onClick={() => setAviso(false)}>
               Entendi

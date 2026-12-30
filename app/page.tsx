@@ -34,8 +34,8 @@ export default function Indice() {
         <p className="indice-rotulo">Portfólio de freelas · André Borges</p>
         <h1>Páginas de exemplo</h1>
         <p>
-          Três negócios <strong>fictícios</strong> de Petrópolis, cada um mostrando
-          um dos serviços que eu ofereço. Nomes, pratos e preços são inventados.
+          Três <strong>modelos de demonstração</strong> para negócios de Petrópolis,
+          cada um mostrando um dos serviços que eu ofereço. Os negócios, pratos e preços não são reais.
         </p>
       </header>
       <ul className="wrap indice-lista">

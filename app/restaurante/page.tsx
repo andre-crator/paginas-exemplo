@@ -11,8 +11,8 @@ import WhatsButton from "@/components/WhatsButton";
 import "./restaurante.css";
 
 export const metadata: Metadata = {
-  title: "Trattoria Pietra Fria (exemplo) · Petrópolis",
-  description: "Exemplo de landing page para um restaurante italiano fictício em Petrópolis.",
+  title: "Trattoria Pietra Fria (modelo de demonstração) · Petrópolis",
+  description: "Modelo de demonstração de landing page para um restaurante italiano em Petrópolis.",
 };
 
 const cardapio = [
@@ -168,7 +168,7 @@ export default function Restaurante() {
       <footer className="tr-rodape">
         <div className="wrap">
           <p className="tr-marca">Pietra Fria</p>
-          <p>Restaurante fictício. Página criada como exemplo de portfólio.</p>
+          <p>Modelo de demonstração de landing page. Este restaurante não existe.</p>
         </div>
       </footer>
     </div>

@@ -1,10 +1,10 @@
 # Páginas de exemplo
 
 Três páginas de demonstração para o portfólio de freelas de André Borges.
-Os negócios são **fictícios**: nomes, pratos, preços e quartos foram inventados
-só para mostrar o tipo de página que entrego.
+São **modelos de demonstração**: os negócios não existem, e nomes, pratos, preços,
+quartos e fotos foram criados só para mostrar o tipo de página que entrego.
 
-| Rota | Negócio fictício | Serviço que demonstra |
+| Rota | Negócio do modelo | Serviço que demonstra |
 | --- | --- | --- |
 | `/pousada` | Pousada Lume da Serra | Site de 3 a 5 páginas |
 | `/restaurante` | Trattoria Pietra Fria | Landing page |

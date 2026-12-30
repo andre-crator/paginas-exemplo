@@ -1,7 +1,7 @@
 import DemoForm from "@/components/DemoForm";
 import WhatsButton from "@/components/WhatsButton";
 
-export const metadata = { title: "Reservas · Pousada Lume da Serra (exemplo)" };
+export const metadata = { title: "Reservas · Pousada Lume da Serra (modelo de demonstração)" };
 
 export default function Contato() {
   return (

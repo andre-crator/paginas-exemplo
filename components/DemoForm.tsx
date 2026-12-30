@@ -25,7 +25,7 @@ export default function DemoForm({
       <div className="form-ok" role="status">
         <p>{sucesso}</p>
         <p className="form-ok-nota">
-          Exemplo de portfólio: nenhum dado foi enviado ou guardado.
+          Modelo de demonstração: nenhum dado foi enviado ou guardado.
         </p>
         <button type="button" onClick={() => setEnviado(false)}>
           Preencher de novo

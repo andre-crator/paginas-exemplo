@@ -4,8 +4,8 @@ import WhatsButton from "@/components/WhatsButton";
 import "./pousada.css";
 
 export const metadata: Metadata = {
-  title: "Pousada Lume da Serra (exemplo) · Petrópolis",
-  description: "Exemplo de site de 3 páginas para uma pousada fictícia na serra de Petrópolis.",
+  title: "Pousada Lume da Serra (modelo de demonstração) · Petrópolis",
+  description: "Modelo de demonstração de site de 3 páginas para uma pousada na serra de Petrópolis.",
 };
 
 const links = [
@@ -38,7 +38,7 @@ export default function PousadaLayout({ children }: { children: React.ReactNode 
       <footer className="pz-rodape">
         <div className="wrap pz-rodape-in">
           <p className="pz-marca">Lume da Serra</p>
-          <p>Pousada fictícia na serra de Petrópolis, RJ. Página criada como exemplo de portfólio.</p>
+          <p>Modelo de demonstração de site para pousada. Esta pousada não existe.</p>
         </div>
       </footer>
       <WhatsButton floating label="Falar com a pousada no WhatsApp" />
