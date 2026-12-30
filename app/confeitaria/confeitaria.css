@@ -1,0 +1,47 @@
+.cf { --rosa: #c0587e; --chocolate: #4a2a20; --creme: #fff8f3; --destaque: #c0587e; --destaque-texto: #fff; --borda: #eccfd8; --campo: #fff;
+  background: var(--creme); color: var(--chocolate); min-height: 100vh; font-family: var(--f-nunito), system-ui, sans-serif; }
+.cf h1, .cf h2, .cf h3, .cf-marca { font-family: var(--f-fraunces), Georgia, serif; }
+.cf-marca em { color: var(--rosa); font-style: italic; }
+.cf-nav { position: sticky; top: 0; z-index: 30; background: rgba(255, 248, 243, .92); backdrop-filter: blur(8px); border-bottom: 1px solid #f3dde4; }
+.cf-nav-in { display: flex; align-items: center; justify-content: space-between; padding: .85rem 0; }
+.cf-marca { font-size: 1.35rem; font-weight: 600; }
+.cf-nav-botao { padding: .55rem 1.1rem; border-radius: 999px; background: var(--rosa); color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none; }
+
+.cf-hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 2rem; padding: 3.5rem 0; }
+.cf-hero-texto { display: grid; gap: 1.1rem; }
+.cf-sobre { color: var(--rosa); font-weight: 800; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
+.cf-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+.cf-hero-texto > p:not(.cf-sobre) { font-size: 1.1rem; color: #7a5a4e; max-width: 520px; }
+.cf-arte { width: 100%; max-width: 420px; justify-self: center; }
+@media (max-width: 800px) { .cf-hero { grid-template-columns: 1fr; padding-top: 2rem; } .cf-arte { max-width: 260px; order: -1; } }
+.cf-acoes { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-top: .3rem; }
+.cf-botao { padding: .9rem 1.5rem; border-radius: 999px; background: var(--rosa); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 8px 20px rgba(192, 88, 126, .25); }
+.cf-botao:hover { background: #a9476b; }
+
+.cf-secao { padding: 4.5rem 0; display: grid; gap: 1.4rem; }
+.cf-secao h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.cf-sub { color: #8a6a5e; max-width: 560px; }
+
+.cf-vitrine { background: #fdeef2; }
+.cf-grade { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cf-doce { padding: 1.2rem; border-radius: 20px; background: #fff; display: grid; gap: .45rem; box-shadow: 0 10px 30px rgba(192, 88, 126, .08); }
+.cf-doce-icone { aspect-ratio: 4 / 3; border-radius: 14px; display: grid; place-items: center; margin-bottom: .4rem; }
+.cf-doce-icone svg { width: 46%; }
+.cf-doce h3 { font-size: 1.2rem; }
+.cf-doce p { color: #8a6a5e; font-size: .93rem; }
+.cf-doce .cf-preco { color: var(--rosa); font-weight: 800; font-size: 1rem; }
+
+.cf-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cf-passos li { display: grid; gap: .45rem; padding: 1.4rem; border-radius: 18px; border: 2px dashed #f0c9d6; }
+.cf-num { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--rosa); color: #fff; font-weight: 800; }
+.cf-passos h3 { font-size: 1.15rem; }
+.cf-passos p { color: #8a6a5e; }
+
+.cf-encomenda { background: linear-gradient(160deg, #fbe3ea, #f6eadf); }
+.cf-encomenda-in { grid-template-columns: .8fr 1.2fr; align-items: start; gap: 2.5rem; }
+@media (max-width: 800px) { .cf-encomenda-in { grid-template-columns: 1fr; } }
+.cf-form-caixa { padding: 1.6rem; border-radius: 20px; background: #fff; box-shadow: 0 14px 40px rgba(192, 88, 126, .12); }
+
+.cf-rodape { padding: 2.2rem 0 3rem; background: var(--chocolate); color: #e9d6cc; }
+.cf-rodape .wrap { display: grid; gap: .3rem; }
+.cf-rodape .cf-marca { color: #fff; }
