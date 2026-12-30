@@ -18,8 +18,8 @@ const galeria: { rotulo: string; cores: string[]; foto?: StaticImageData }[] = [
   { rotulo: "Sala com lareira", cores: ["#8c4a2f", "#2b1a12"], foto: lareira },
   { rotulo: "Jardim de hortênsias", cores: ["#9db8e0", "#4f6fa8"], foto: hortensias },
   { rotulo: "Café da manhã", cores: ["#f6e3c4", "#d39a5c"], foto: cafe },
-  { rotulo: "Trilha próxima", cores: ["#7fa595", "#2f5a4b"], foto: trilha },
   { rotulo: "Quarto com vista", cores: ["#e8e2d6", "#9a8f7c"], foto: quartoVista },
+  { rotulo: "Trilha próxima", cores: ["#7fa595", "#2f5a4b"], foto: trilha },
 ];
 
 export default function PousadaInicio() {
