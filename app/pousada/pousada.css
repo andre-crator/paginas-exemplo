@@ -34,9 +34,10 @@
 
 .pz-faixa { background: #ece4d5; }
 .pz-galeria { display: grid; gap: .8rem; grid-template-columns: repeat(3, 1fr); }
-.pz-galeria figure { margin: 0; aspect-ratio: 4 / 3; border-radius: 14px; display: flex; align-items: flex-end; padding: .9rem; }
+.pz-galeria figure { position: relative; overflow: hidden; margin: 0; aspect-ratio: 4 / 3; border-radius: 14px; display: flex; align-items: flex-end; padding: .9rem; }
 .pz-galeria figure:nth-child(1), .pz-galeria figure:nth-child(5) { grid-row: span 2; aspect-ratio: auto; }
-.pz-galeria figcaption { background: rgba(255,255,255,.88); padding: .3rem .7rem; border-radius: 8px; font-size: .85rem; font-weight: 600; }
+.pz-foto { object-fit: cover; }
+.pz-galeria figcaption { position: relative; z-index: 1; background: rgba(255,255,255,.88); padding: .3rem .7rem; border-radius: 8px; font-size: .85rem; font-weight: 600; }
 @media (max-width: 700px) { .pz-galeria { grid-template-columns: 1fr 1fr; } .pz-galeria figure:nth-child(1), .pz-galeria figure:nth-child(5) { grid-row: auto; aspect-ratio: 4 / 3; } }
 
 .pz-chamada { justify-items: center; text-align: center; }
@@ -44,7 +45,7 @@
 .pz-pagina h1 { font-size: clamp(2rem, 4.5vw, 3rem); color: #1d3a30; }
 
 .pz-quarto { border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #ece3d3; display: grid; }
-.pz-quarto-foto { aspect-ratio: 16 / 10; }
+.pz-quarto-foto { position: relative; aspect-ratio: 3 / 2; background: #e8e2d6; }
 .pz-quarto-corpo { padding: 1.4rem; display: grid; gap: .6rem; }
 .pz-quarto-corpo h2 { font-size: 1.35rem; }
 .pz-quarto-pessoas { color: var(--terra); font-weight: 600; font-size: .9rem; }

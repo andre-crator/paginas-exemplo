@@ -1,4 +1,8 @@
+import Image, { type StaticImageData } from "next/image";
 import SerraArte from "@/components/SerraArte";
+import cafe from "@/fotos/pousada-cafe.webp";
+import trilha from "@/fotos/pousada-trilha.webp";
+import quartoVista from "@/fotos/pousada-quarto-vista.webp";
 
 const destaques = [
   { titulo: "Café da manhã da serra", texto: "Pães feitos na casa, frutas da estação e geleias de produtores da região, servidos até as 11h." },
@@ -6,13 +10,13 @@ const destaques = [
   { titulo: "Perto de tudo", texto: "A poucos minutos do centro histórico e das trilhas da serra, com estacionamento no local." },
 ];
 
-const galeria = [
+const galeria: { rotulo: string; cores: string[]; foto?: StaticImageData }[] = [
   { rotulo: "Varanda ao entardecer", cores: ["#f3d9b1", "#c98b5a"] },
   { rotulo: "Sala com lareira", cores: ["#8c4a2f", "#2b1a12"] },
   { rotulo: "Jardim de hortênsias", cores: ["#9db8e0", "#4f6fa8"] },
-  { rotulo: "Café da manhã", cores: ["#f6e3c4", "#d39a5c"] },
-  { rotulo: "Trilha próxima", cores: ["#7fa595", "#2f5a4b"] },
-  { rotulo: "Quarto com vista", cores: ["#e8e2d6", "#9a8f7c"] },
+  { rotulo: "Café da manhã", cores: ["#f6e3c4", "#d39a5c"], foto: cafe },
+  { rotulo: "Trilha próxima", cores: ["#7fa595", "#2f5a4b"], foto: trilha },
+  { rotulo: "Quarto com vista", cores: ["#e8e2d6", "#9a8f7c"], foto: quartoVista },
 ];
 
 export default function PousadaInicio() {
@@ -46,10 +50,13 @@ export default function PousadaInicio() {
       <section className="pz-faixa">
         <div className="wrap pz-secao">
           <h2>Galeria</h2>
-          <p className="pz-sub">Num site real, aqui entram as fotos da pousada. Neste exemplo, cada quadro é uma ilustração de cor.</p>
+          <p className="pz-sub">Imagens ilustrativas, criadas para este exemplo. Num site real, entram as fotos da própria pousada.</p>
           <div className="pz-galeria">
             {galeria.map((g) => (
               <figure key={g.rotulo} style={{ background: `linear-gradient(150deg, ${g.cores[0]}, ${g.cores[1]})` }}>
+                {g.foto && (
+                  <Image src={g.foto} alt={g.rotulo} fill sizes="(max-width: 700px) 50vw, 33vw" placeholder="blur" className="pz-foto" />
+                )}
                 <figcaption>{g.rotulo}</figcaption>
               </figure>
             ))}
