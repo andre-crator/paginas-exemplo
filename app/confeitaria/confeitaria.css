@@ -12,8 +12,10 @@
 .cf-sobre { color: var(--rosa); font-weight: 800; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
 .cf-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
 .cf-hero-texto > p:not(.cf-sobre) { font-size: 1.1rem; color: #7a5a4e; max-width: 520px; }
-.cf-arte { width: 100%; max-width: 420px; justify-self: center; }
-@media (max-width: 800px) { .cf-hero { grid-template-columns: 1fr; padding-top: 2rem; } .cf-arte { max-width: 260px; order: -1; } }
+.cf-arte { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1; justify-self: center; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 0 0 14px #fbe3ea, 0 24px 50px rgba(192, 88, 126, .18); }
+.cf-arte img { object-fit: cover; }
+@media (max-width: 800px) { .cf-hero { grid-template-columns: 1fr; padding-top: 2rem; } .cf-arte { max-width: 240px; order: -1; margin-top: 14px; } }
 .cf-acoes { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-top: .3rem; }
 .cf-botao { padding: .9rem 1.5rem; border-radius: 999px; background: var(--rosa); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 8px 20px rgba(192, 88, 126, .25); }
 .cf-botao:hover { background: #a9476b; }
@@ -25,8 +27,8 @@
 .cf-vitrine { background: #fdeef2; }
 .cf-grade { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .cf-doce { padding: 1.2rem; border-radius: 20px; background: #fff; display: grid; gap: .45rem; box-shadow: 0 10px 30px rgba(192, 88, 126, .08); }
-.cf-doce-icone { aspect-ratio: 4 / 3; border-radius: 14px; display: grid; place-items: center; margin-bottom: .4rem; }
-.cf-doce-icone svg { width: 46%; }
+.cf-doce-foto { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; margin-bottom: .4rem; background: #fbe3ea; }
+.cf-doce-foto img { object-fit: cover; }
 .cf-doce h3 { font-size: 1.2rem; }
 .cf-doce p { color: #8a6a5e; font-size: .93rem; }
 .cf-doce .cf-preco { color: var(--rosa); font-weight: 800; font-size: 1rem; }

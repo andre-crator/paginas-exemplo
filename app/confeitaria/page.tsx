@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import boloFesta from "@/fotos/confeitaria-bolo-festa.webp";
+import fatia from "@/fotos/confeitaria-fatia.webp";
+import docinhos from "@/fotos/confeitaria-docinhos.webp";
+import torta from "@/fotos/confeitaria-torta.webp";
+import caixa from "@/fotos/confeitaria-caixa.webp";
 import DemoBanner from "@/components/DemoBanner";
 import DemoForm from "@/components/DemoForm";
 import WhatsButton from "@/components/WhatsButton";
@@ -10,10 +16,10 @@ export const metadata: Metadata = {
 };
 
 const doces = [
-  { nome: "Bolo de festa", desc: "Massa de baunilha ou chocolate, recheio à escolha", preco: "a partir de R$ 180", cor: "#f6c4d4", forma: "bolo" },
-  { nome: "Docinhos finos", desc: "Brigadeiro belga, camafeu e bem-casado", preco: "R$ 95 o cento", cor: "#f3dcc2", forma: "docinho" },
-  { nome: "Torta da estação", desc: "Frutas vermelhas da serra e creme de baunilha", preco: "a partir de R$ 120", cor: "#e7c9e8", forma: "torta" },
-  { nome: "Caixa de presente", desc: "Biscoitos amanteigados e chocolate quente", preco: "a partir de R$ 70", cor: "#cfe5d9", forma: "caixa" },
+  { nome: "Bolo de festa", desc: "Massa de baunilha ou chocolate, recheio à escolha", preco: "a partir de R$ 180", foto: fatia },
+  { nome: "Docinhos finos", desc: "Brigadeiro belga, camafeu e bem-casado", preco: "R$ 95 o cento", foto: docinhos },
+  { nome: "Torta da estação", desc: "Frutas vermelhas da serra e creme de baunilha", preco: "a partir de R$ 120", foto: torta },
+  { nome: "Caixa de presente", desc: "Biscoitos amanteigados e chocolate quente", preco: "a partir de R$ 70", foto: caixa },
 ];
 
 const passos = [
@@ -21,74 +27,6 @@ const passos = [
   ["2", "Receba a proposta", "O ateliê responde com sabores, tamanho e valor."],
   ["3", "Retire ou receba", "Retirada no ateliê ou entrega em Petrópolis."],
 ];
-
-function Icone({ forma }: { forma: string }) {
-  if (forma === "bolo")
-    return (
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        <rect x="14" y="40" width="52" height="24" rx="6" fill="#fff" />
-        <rect x="20" y="26" width="40" height="16" rx="5" fill="#fff" opacity=".85" />
-        <path d="M14 48c6 5 12 5 18 0s12-5 18 0 12 5 16 0" stroke="#c0587e" strokeWidth="4" fill="none" />
-        <rect x="38" y="12" width="4" height="14" rx="2" fill="#c0587e" />
-        <circle cx="40" cy="10" r="3" fill="#f2a541" />
-      </svg>
-    );
-  if (forma === "docinho")
-    return (
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        {[[24, 46], [46, 46], [35, 28]].map(([x, y]) => (
-          <g key={`${x}${y}`}>
-            <path d={`M${x - 12} ${y + 4}h24l-4 12H${x - 8}Z`} fill="#fff" />
-            <circle cx={x} cy={y} r="10" fill="#6b3a2a" />
-            <circle cx={x - 3} cy={y - 3} r="1.6" fill="#f3dcc2" />
-            <circle cx={x + 3} cy={y - 1} r="1.6" fill="#f3dcc2" />
-          </g>
-        ))}
-      </svg>
-    );
-  if (forma === "torta")
-    return (
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        <ellipse cx="40" cy="52" rx="30" ry="10" fill="#fff" />
-        <path d="M10 44h60v8a30 10 0 0 1-60 0Z" fill="#fff" opacity=".85" />
-        <ellipse cx="40" cy="44" rx="30" ry="10" fill="#fff" />
-        {[[28, 42], [40, 39], [52, 42], [34, 47], [47, 47]].map(([x, y]) => (
-          <circle key={`${x}${y}`} cx={x} cy={y} r="4.5" fill="#b8325a" />
-        ))}
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 80 80" aria-hidden="true">
-      <rect x="16" y="32" width="48" height="34" rx="4" fill="#fff" />
-      <rect x="12" y="24" width="56" height="12" rx="3" fill="#fff" opacity=".85" />
-      <rect x="37" y="24" width="6" height="42" fill="#4f8a6c" />
-      <path d="M40 24c-8-12-20-6-12 0M40 24c8-12 20-6 12 0" stroke="#4f8a6c" strokeWidth="4" fill="none" />
-    </svg>
-  );
-}
-
-function BoloArte() {
-  return (
-    <svg className="cf-arte" viewBox="0 0 420 420" aria-hidden="true">
-      <circle cx="210" cy="210" r="190" fill="#fbe3ea" />
-      <circle cx="210" cy="210" r="150" fill="#fff6f0" />
-      <ellipse cx="210" cy="330" rx="140" ry="18" fill="#efc9d5" />
-      <rect x="95" y="230" width="230" height="95" rx="18" fill="#f6c4d4" />
-      <path d="M95 255c19 16 38 16 57 0s38-16 58 0 38 16 57 0 38-16 58 0" stroke="#fff" strokeWidth="10" fill="none" strokeLinecap="round" />
-      <rect x="125" y="160" width="170" height="78" rx="16" fill="#fde7ee" />
-      <path d="M125 182c14 12 28 12 42 0s28-12 43 0 28 12 42 0 28-12 43 0" stroke="#c0587e" strokeWidth="8" fill="none" strokeLinecap="round" />
-      {[160, 210, 260].map((x) => (
-        <g key={x}>
-          <circle cx={x} cy="150" r="13" fill="#b8325a" />
-          <path d={`M${x} 137c2-8 8-10 12-10`} stroke="#4f8a6c" strokeWidth="4" fill="none" strokeLinecap="round" />
-        </g>
-      ))}
-      <g fill="#f2a541">
-        <circle cx="70" cy="120" r="6" /><circle cx="350" cy="100" r="5" /><circle cx="360" cy="260" r="7" /><circle cx="60" cy="280" r="5" />
-      </g>
-    </svg>
-  );
-}
 
 export default function Confeitaria() {
   return (
@@ -112,18 +50,20 @@ export default function Confeitaria() {
               <WhatsButton label="Tirar dúvidas" />
             </div>
           </div>
-          <BoloArte />
+          <div className="cf-arte">
+            <Image src={boloFesta} alt="Foto ilustrativa de bolo de festa rosa com cerejas" fill priority sizes="(max-width: 800px) 260px, 420px" placeholder="blur" />
+          </div>
         </section>
 
         <section className="cf-vitrine">
           <div className="wrap cf-secao">
             <h2>Vitrine</h2>
-            <p className="cf-sub">Valores de exemplo, inventados para este portfólio.</p>
+            <p className="cf-sub">Valores e fotos ilustrativos, criados para este portfólio.</p>
             <div className="cf-grade">
               {doces.map((d) => (
                 <article key={d.nome} className="cf-doce">
-                  <div className="cf-doce-icone" style={{ background: d.cor }}>
-                    <Icone forma={d.forma} />
+                  <div className="cf-doce-foto">
+                    <Image src={d.foto} alt={`Foto ilustrativa: ${d.nome}`} fill sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 25vw" placeholder="blur" />
                   </div>
                   <h3>{d.nome}</h3>
                   <p>{d.desc}</p>
