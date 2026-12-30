@@ -1,0 +1,12 @@
+.indice { min-height: 100vh; padding: 4rem 0; background: #1e2530; color: #e6e9ef; }
+.indice-topo { display: grid; gap: .9rem; max-width: 720px; margin-bottom: 2.5rem; }
+.indice-rotulo { color: #86efac; font-weight: 600; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.indice-topo h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.indice-topo p:last-child { color: #b6bdc9; }
+.indice-lista { list-style: none; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.indice-card { display: grid; gap: .6rem; height: 100%; padding: 1.5rem; border-radius: 16px; background: #283140; border-top: 5px solid var(--cor); text-decoration: none; transition: transform .15s ease, background .15s ease; }
+.indice-card:hover { transform: translateY(-3px); background: #2e3849; }
+.indice-tipo { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #9aa3b2; }
+.indice-card h2 { font-size: 1.3rem; }
+.indice-card p { color: #b6bdc9; font-size: .95rem; }
+.indice-servico { margin-top: .4rem; color: #86efac; font-weight: 600; }
