@@ -1,0 +1,56 @@
+.tr { --vinho: #8c2f1f; --ouro: #e9c58f; --fundo: #1a0f0b; --destaque: #e9c58f; --destaque-texto: #1a0f0b; --borda: #5a3a2c; --campo: #2a1912;
+  background: var(--fundo); color: #f3e7d7; min-height: 100vh; }
+.tr h1, .tr h2, .tr h3, .tr-marca { font-family: var(--f-cormorant), Georgia, serif; font-weight: 600; }
+.tr-nav { position: sticky; top: 0; z-index: 30; background: rgba(26, 15, 11, .9); backdrop-filter: blur(8px); border-bottom: 1px solid #3a241b; }
+.tr-nav-in { display: flex; align-items: center; justify-content: space-between; padding: .9rem 0; gap: 1rem; }
+.tr-marca { font-size: 1.6rem; color: var(--ouro); letter-spacing: .02em; }
+.tr-nav nav { display: flex; gap: 1.2rem; }
+.tr-nav a { text-decoration: none; font-size: .92rem; color: #e8d8c4; }
+.tr-nav a:hover { color: var(--ouro); }
+@media (max-width: 480px) { .tr-nav nav { gap: .8rem; } .tr-nav a { font-size: .85rem; } }
+
+.tr-hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 2rem; padding: 4rem 0 3rem; }
+.tr-hero-texto { display: grid; gap: 1.1rem; }
+.tr-sobre { color: var(--ouro); font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
+.tr-hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; }
+.tr-hero-texto > p:not(.tr-sobre) { color: #cdbba6; font-size: 1.1rem; max-width: 520px; }
+.tr-arcos { width: 100%; max-width: 440px; justify-self: center; }
+@media (max-width: 800px) { .tr-hero { grid-template-columns: 1fr; padding-top: 2.5rem; } .tr-arcos { max-width: 280px; order: -1; } }
+
+.tr-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: .4rem; }
+.tr-botao { padding: .9rem 1.5rem; border-radius: 999px; background: var(--ouro); color: #1a0f0b; font-weight: 700; text-decoration: none; }
+.tr-botao:hover { background: #f3d6a8; }
+.tr-link { color: var(--ouro); font-weight: 600; text-underline-offset: 4px; }
+
+.tr-secao { padding: 4.5rem 0; display: grid; gap: 1.4rem; }
+.tr-secao h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); }
+.tr-sub { color: #bba893; max-width: 560px; }
+
+.tr-cardapio { background: #f3e7d7; color: #2a1912; }
+.tr-cardapio .tr-sub { color: #6e5545; }
+.tr-cardapio h2 { color: var(--vinho); }
+.tr-grupos { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.tr-grupo h3 { font-size: 1.6rem; color: var(--vinho); border-bottom: 1px solid #d8c2a6; padding-bottom: .4rem; margin-bottom: .8rem; }
+.tr-grupo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.tr-item-linha { display: flex; align-items: baseline; gap: .5rem; }
+.tr-item-nome { font-weight: 600; }
+.tr-pontos { flex: 1; border-bottom: 2px dotted #c9ae8d; transform: translateY(-4px); }
+.tr-item-preco { font-weight: 700; color: var(--vinho); white-space: nowrap; }
+.tr-grupo li p { color: #6e5545; font-size: .92rem; }
+
+.tr-horarios { grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; }
+.tr-horarios dl { margin: 0; display: grid; gap: .2rem; }
+.tr-horarios dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid #3a241b; }
+.tr-horarios dt { font-weight: 600; }
+.tr-horarios dd { margin: 0; color: #cdbba6; text-align: right; }
+@media (max-width: 760px) { .tr-horarios { grid-template-columns: 1fr; } }
+
+.tr-reserva { background: linear-gradient(160deg, #5a1d13, #2a1209); }
+.tr-reserva-in { grid-template-columns: 1fr 1fr; align-items: center; gap: 2.5rem; }
+.tr-reserva-texto { display: grid; gap: 1rem; justify-items: start; }
+.tr-reserva-texto p { color: #e8d2bb; }
+.tr-form-caixa { padding: 1.6rem; border-radius: 18px; background: rgba(26, 15, 11, .6); border: 1px solid #5a3a2c; }
+@media (max-width: 800px) { .tr-reserva-in { grid-template-columns: 1fr; } }
+
+.tr-rodape { padding: 2.2rem 0 3rem; border-top: 1px solid #3a241b; color: #9c8a77; }
+.tr-rodape .wrap { display: grid; gap: .3rem; }
