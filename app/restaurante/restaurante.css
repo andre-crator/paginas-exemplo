@@ -14,8 +14,10 @@
 .tr-sobre { color: var(--ouro); font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
 .tr-hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; }
 .tr-hero-texto > p:not(.tr-sobre) { color: #cdbba6; font-size: 1.1rem; max-width: 520px; }
-.tr-arcos { width: 100%; max-width: 440px; justify-self: center; }
-@media (max-width: 800px) { .tr-hero { grid-template-columns: 1fr; padding-top: 2.5rem; } .tr-arcos { max-width: 280px; order: -1; } }
+.tr-arco { position: relative; width: 100%; max-width: 440px; aspect-ratio: 4 / 5; justify-self: center; overflow: hidden;
+  border-radius: 999px 999px 18px 18px; outline: 2px solid var(--ouro); outline-offset: 10px; }
+.tr-arco img { object-fit: cover; }
+@media (max-width: 800px) { .tr-hero { grid-template-columns: 1fr; padding-top: 2.5rem; } .tr-arco { max-width: 280px; order: -1; margin-top: 12px; } }
 
 .tr-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: .4rem; }
 .tr-botao { padding: .9rem 1.5rem; border-radius: 999px; background: var(--ouro); color: #1a0f0b; font-weight: 700; text-decoration: none; }
@@ -29,6 +31,12 @@
 .tr-cardapio { background: #f3e7d7; color: #2a1912; }
 .tr-cardapio .tr-sub { color: #6e5545; }
 .tr-cardapio h2 { color: var(--vinho); }
+.tr-destaques { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin: .4rem 0 1rem; }
+.tr-destaques figure { margin: 0; display: grid; gap: .55rem; }
+.tr-destaque-foto { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #d8c2a6; }
+.tr-destaque-foto img { object-fit: cover; }
+.tr-destaques figcaption { font-family: var(--f-cormorant), Georgia, serif; font-size: 1.25rem; font-weight: 600; color: var(--vinho); }
+@media (max-width: 700px) { .tr-destaques { grid-template-columns: 1fr 1fr; } .tr-destaques figure:last-child { grid-column: span 2; } .tr-destaques figure:last-child .tr-destaque-foto { aspect-ratio: 2 / 1; } }
 .tr-grupos { display: grid; gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .tr-grupo h3 { font-size: 1.6rem; color: var(--vinho); border-bottom: 1px solid #d8c2a6; padding-bottom: .4rem; margin-bottom: .8rem; }
 .tr-grupo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
@@ -45,7 +53,10 @@
 .tr-horarios dd { margin: 0; color: #cdbba6; text-align: right; }
 @media (max-width: 760px) { .tr-horarios { grid-template-columns: 1fr; } }
 
-.tr-reserva { background: linear-gradient(160deg, #5a1d13, #2a1209); }
+.tr-reserva { position: relative; overflow: hidden; background: #2a1209; }
+.tr-reserva-fundo { object-fit: cover; }
+.tr-reserva::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(26,15,11,.92) 0%, rgba(26,15,11,.78) 50%, rgba(42,18,9,.55) 100%); }
+.tr-reserva-in { position: relative; z-index: 2; }
 .tr-reserva-in { grid-template-columns: 1fr 1fr; align-items: center; gap: 2.5rem; }
 .tr-reserva-texto { display: grid; gap: 1rem; justify-items: start; }
 .tr-reserva-texto p { color: #e8d2bb; }

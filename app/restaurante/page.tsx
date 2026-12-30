@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import salao from "@/fotos/restaurante-salao.webp";
+import tagliatelle from "@/fotos/restaurante-tagliatelle.webp";
+import nhoque from "@/fotos/restaurante-nhoque.webp";
+import tiramisu from "@/fotos/restaurante-tiramisu.webp";
+import mesa from "@/fotos/restaurante-mesa.webp";
 import DemoBanner from "@/components/DemoBanner";
 import DemoForm from "@/components/DemoForm";
 import WhatsButton from "@/components/WhatsButton";
@@ -34,38 +40,18 @@ const cardapio = [
   },
 ];
 
+const destaques = [
+  { foto: tagliatelle, nome: "Tagliatelle ao ragu" },
+  { foto: nhoque, nome: "Nhoque de batata-baroa" },
+  { foto: tiramisu, nome: "Tiramisù" },
+];
+
 const horarios = [
   ["Terça a quinta", "18h às 23h"],
   ["Sexta e sábado", "12h às 16h · 18h à meia-noite"],
   ["Domingo", "12h às 17h"],
   ["Segunda", "Fechado"],
 ];
-
-function Arcos() {
-  return (
-    <svg className="tr-arcos" viewBox="0 0 480 520" aria-hidden="true">
-      <defs>
-        <radialGradient id="luz" cx=".5" cy=".35" r=".7">
-          <stop offset="0" stopColor="#f2b35b" stopOpacity=".95" />
-          <stop offset="1" stopColor="#8c2f1f" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <path d="M40 520V230a200 200 0 0 1 400 0v290Z" fill="#3a1a12" />
-      <path d="M80 520V240a160 160 0 0 1 320 0v280Z" fill="url(#luz)" />
-      <g stroke="#e9c58f" strokeWidth="3" fill="none" opacity=".85">
-        <path d="M40 520V230a200 200 0 0 1 400 0v290" />
-        <path d="M80 520V240a160 160 0 0 1 320 0v280" />
-      </g>
-      <g transform="translate(240 300)">
-        <path d="M-60 120h120" stroke="#e9c58f" strokeWidth="4" />
-        <path d="M-26 -70h52c0 40-10 66-26 74-16-8-26-34-26-74Z" fill="#7a1f17" stroke="#e9c58f" strokeWidth="3" />
-        <path d="M0 4v104M-22 112h44" stroke="#e9c58f" strokeWidth="3" />
-        <circle cx="-90" cy="60" r="34" fill="none" stroke="#e9c58f" strokeWidth="3" />
-        <path d="M-108 50c10 6 26 6 36 0M-112 66c14 6 30 6 44 0" stroke="#f2b35b" strokeWidth="3" fill="none" />
-      </g>
-    </svg>
-  );
-}
 
 export default function Restaurante() {
   return (
@@ -93,13 +79,25 @@ export default function Restaurante() {
               <a href="#cardapio" className="tr-link">Ver o cardápio</a>
             </div>
           </div>
-          <Arcos />
+          <div className="tr-arco">
+            <Image src={salao} alt="Foto ilustrativa do salão da trattoria à luz de velas" fill priority sizes="(max-width: 800px) 280px, 440px" placeholder="blur" />
+          </div>
         </section>
 
         <section id="cardapio" className="tr-cardapio">
           <div className="wrap tr-secao">
             <h2>Cardápio</h2>
-            <p className="tr-sub">Uma amostra do cardápio. Pratos e preços inventados para este exemplo.</p>
+            <p className="tr-sub">Uma amostra do cardápio. Pratos, preços e fotos ilustrativos, criados para este exemplo.</p>
+            <div className="tr-destaques">
+              {destaques.map((d) => (
+                <figure key={d.nome}>
+                  <div className="tr-destaque-foto">
+                    <Image src={d.foto} alt={`Foto ilustrativa: ${d.nome}`} fill sizes="(max-width: 700px) 100vw, 33vw" placeholder="blur" />
+                  </div>
+                  <figcaption>{d.nome}</figcaption>
+                </figure>
+              ))}
+            </div>
             <div className="tr-grupos">
               {cardapio.map((g) => (
                 <div key={g.grupo} className="tr-grupo">
@@ -138,6 +136,7 @@ export default function Restaurante() {
         </section>
 
         <section id="reserva" className="tr-reserva">
+          <Image src={mesa} alt="" fill sizes="100vw" placeholder="blur" className="tr-reserva-fundo" />
           <div className="wrap tr-secao tr-reserva-in">
             <div className="tr-reserva-texto">
               <h2>Reservar uma mesa</h2>
