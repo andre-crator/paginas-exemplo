@@ -41,6 +41,14 @@ const exemplos = [
     texto: "Categorias, coleção com sacola e pedido enviado pelo WhatsApp.",
     cor: "#a8643a",
   },
+  {
+    href: "/farmacia",
+    nome: "Drogaria Alameda Serrana",
+    tipo: "Farmácia",
+    servico: "Landing page com pedido pelo WhatsApp",
+    texto: "Serviços, horários e formulário para mandar a lista de compras pelo WhatsApp.",
+    cor: "#3a9484",
+  },
 ];
 
 export default function Indice() {

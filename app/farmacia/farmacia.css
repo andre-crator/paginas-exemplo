@@ -1,0 +1,72 @@
+/* Cores da farmácia: verde-água (marca), branco-gelo (fundo) e madeira clara (detalhe), como nas fotos. */
+.fm { --agua: #3a9484; --agua-escuro: #1f5e54; --gelo: #f5faf9; --madeira: #c9a77c;
+  --destaque: #3a9484; --destaque-texto: #fff; --borda: #d6e6e2; --campo: #fff;
+  background: var(--gelo); color: #23332f; min-height: 100vh; font-family: var(--f-inter), system-ui, sans-serif; }
+.fm h1, .fm h2 { font-family: var(--f-fraunces), Georgia, serif; font-weight: 600; letter-spacing: -.015em; }
+.fm h3 { font-weight: 700; }
+
+.fm-nav { position: sticky; top: 0; z-index: 30; background: rgba(245, 250, 249, .92); backdrop-filter: blur(8px); border-bottom: 1px solid #e1ece9; }
+.fm-nav-in { display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; }
+.fm-marca { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.15rem; color: var(--agua-escuro); text-decoration: none; }
+.fm-nav-botao { padding: .55rem 1.2rem; border-radius: 10px; background: var(--agua); color: #fff; font-weight: 700; text-decoration: none; }
+
+/* Topo: a farmacêutica está à direita da foto, então o texto vai à esquerda. No celular o texto sobe. */
+.fm-hero { position: relative; min-height: min(78vh, 640px); display: flex; align-items: center; overflow: hidden; }
+.fm-hero-foto { object-fit: cover; object-position: 60% 50%; }
+.fm-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(245,250,249,.96) 0%, rgba(245,250,249,.8) 38%, rgba(245,250,249,0) 62%); }
+.fm-hero-texto { position: relative; z-index: 1; display: grid; gap: 1rem; padding: 4rem 0; }
+.fm-hero-texto > * { max-width: 500px; }
+.fm-hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.7rem); line-height: 1.05; color: var(--agua-escuro); }
+.fm-hero-texto > p:not(.fm-sobre) { font-size: 1.13rem; color: #43524e; }
+.fm-sobre { color: #8a6a43; font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .fm-hero { align-items: flex-start; min-height: 660px; }
+  .fm-hero-foto { object-position: 78% 100%; }
+  .fm-hero::after { background: linear-gradient(180deg, rgba(245,250,249,.97) 0%, rgba(245,250,249,.86) 44%, rgba(245,250,249,.1) 68%, rgba(245,250,249,0) 100%); }
+}
+.fm-acoes { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .3rem; }
+.fm-botao { padding: .9rem 1.5rem; border-radius: 12px; background: var(--agua); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(58, 148, 132, .25); }
+.fm-botao:hover { background: var(--agua-escuro); }
+
+.fm-secao { padding: 4.5rem 0; display: grid; gap: 1.4rem; }
+.fm-secao h2, .fm-faixa h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); color: var(--agua-escuro); }
+.fm-sub { color: #667773; max-width: 560px; }
+
+/* Quatro cartões: 4 colunas no computador, 2 no tablet, 1 no celular. */
+.fm-grade { display: grid; gap: 1.1rem; grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .fm-grade { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .fm-grade { grid-template-columns: 1fr; } }
+.fm-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e1ece9; }
+.fm-card-foto { position: relative; aspect-ratio: 4 / 3; background: #e3efec; }
+.fm-card-foto img { object-fit: cover; }
+.fm-card-corpo { padding: 1.2rem 1.3rem 1.4rem; display: grid; gap: .45rem; }
+.fm-card h3 { font-size: 1.12rem; color: var(--agua-escuro); }
+.fm-card p { color: #5b6b67; font-size: .96rem; }
+
+.fm-faixa { background: var(--agua-escuro); color: #dcefeb; }
+.fm-faixa h2 { color: #fff; }
+.fm-faixa-in { display: grid; grid-template-columns: 1.3fr .7fr; gap: 2.5rem; align-items: center; padding: 4rem 0; }
+.fm-faixa-in > div { display: grid; gap: .9rem; }
+.fm-faixa .fm-sobre { color: var(--madeira); }
+@media (max-width: 860px) { .fm-faixa-in { grid-template-columns: 1fr; } }
+.fm-horarios { list-style: none; margin: 0; padding: 1.3rem 1.4rem; border-radius: 16px; background: rgba(255,255,255,.08); display: grid; gap: .8rem; }
+.fm-horarios li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,.12); padding-bottom: .7rem; }
+.fm-horarios li:last-child { border-bottom: 0; padding-bottom: 0; }
+.fm-horarios strong { color: #fff; text-align: right; }
+
+.fm-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .fm-passos { grid-template-columns: 1fr; } }
+.fm-passos li { display: grid; gap: .45rem; padding: 1.4rem; border-radius: 16px; background: #fff; border: 1px solid #e1ece9; }
+.fm-num { width: 2.2rem; height: 2.2rem; border-radius: 10px; display: grid; place-items: center; background: #e2f1ee; color: var(--agua-escuro); font-weight: 800; }
+.fm-passos p { color: #5b6b67; }
+
+.fm-pedido { position: relative; overflow: hidden; }
+.fm-pedido-fundo { object-fit: cover; }
+.fm-pedido::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(100deg, rgba(245,250,249,.97) 0%, rgba(245,250,249,.9) 45%, rgba(245,250,249,.6) 100%); }
+.fm-pedido-in { position: relative; z-index: 2; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 2.5rem; }
+@media (max-width: 860px) { .fm-pedido-in { grid-template-columns: 1fr; } }
+.fm-form-caixa { padding: 1.6rem; border-radius: 18px; background: #fff; box-shadow: 0 14px 40px rgba(31, 94, 84, .12); }
+
+.fm-rodape { padding: 2.2rem 0 5rem; background: #183f39; color: #cfe3de; }
+.fm-rodape .wrap { display: grid; gap: .3rem; }
+.fm-rodape .fm-marca { color: #fff; }
