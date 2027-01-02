@@ -50,7 +50,10 @@
 .mc-colecao { background: var(--areia); }
 .mc-produtos { display: grid; gap: 1.2rem; grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1000px) { .mc-produtos { grid-template-columns: repeat(2, 1fr); } }
-.mc-produto { display: grid; gap: .35rem; align-content: start; }
+/* Coluna flexível: o botão desce até o fim do cartão, então os botões ficam alinhados mesmo quando um nome quebra em duas linhas. */
+.mc-produto { display: flex; flex-direction: column; gap: .35rem; }
+.mc-produto > button { margin-top: auto; }
+.mc-produto > p:last-of-type { margin-bottom: .4rem; }
 .mc-produto-foto { position: relative; aspect-ratio: 1; overflow: hidden; background: #f1ece4; margin-bottom: .5rem; }
 .mc-produto-foto img { object-fit: cover; }
 .mc-produto h3 { font-size: 1.35rem; line-height: 1.15; }
