@@ -20,9 +20,11 @@
 .fm-hero-texto > p:not(.fm-sobre) { font-size: 1.13rem; color: #43524e; }
 .fm-sobre { color: #8a6a43; font-weight: 700; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
 @media (max-width: 760px) {
-  .fm-hero { align-items: flex-start; min-height: 660px; }
-  .fm-hero-foto { object-position: 78% 100%; }
-  .fm-hero::after { background: linear-gradient(180deg, rgba(245,250,249,.97) 0%, rgba(245,250,249,.86) 44%, rgba(245,250,249,.1) 68%, rgba(245,250,249,0) 100%); }
+  /* Celular: texto em cima num fundo liso e a foto inteira numa faixa embaixo, sem véu por cima. */
+  .fm-hero { --foto: min(78vw, 420px); align-items: flex-start; min-height: 0; }
+  .fm-hero-texto { padding: 2.5rem 0 calc(var(--foto) + 1.5rem); }
+  .fm-hero-foto { top: auto !important; height: var(--foto) !important; object-position: 78% 50%; }
+  .fm-hero::after { background: linear-gradient(180deg, rgb(245,250,249) 0%, rgb(245,250,249) calc(100% - var(--foto)), rgba(245,250,249,0) calc(100% - var(--foto) + 48px)); }
 }
 .fm-acoes { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .3rem; }
 .fm-botao { padding: .9rem 1.5rem; border-radius: 12px; background: var(--agua); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(58, 148, 132, .25); }

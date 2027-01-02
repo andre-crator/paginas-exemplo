@@ -19,9 +19,11 @@
 .pt-hero-texto > p:not(.pt-sobre) { font-size: 1.15rem; color: #46554d; }
 .pt-sobre { color: var(--terracota); font-weight: 800; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; }
 @media (max-width: 760px) {
-  .pt-hero { align-items: flex-start; min-height: 680px; }
-  .pt-hero-foto { object-position: 70% 100%; }
-  .pt-hero::after { background: linear-gradient(180deg, rgba(250,246,239,.96) 0%, rgba(250,246,239,.85) 42%, rgba(250,246,239,.1) 66%, rgba(250,246,239,0) 100%); }
+  /* Celular: texto em cima num fundo liso e a foto inteira numa faixa embaixo, sem véu por cima. */
+  .pt-hero { --foto: min(78vw, 420px); align-items: flex-start; min-height: 0; }
+  .pt-hero-texto { padding: 2.5rem 0 calc(var(--foto) + 1.5rem); }
+  .pt-hero-foto { top: auto !important; height: var(--foto) !important; object-position: 72% 55%; }
+  .pt-hero::after { background: linear-gradient(180deg, rgb(250,246,239) 0%, rgb(250,246,239) calc(100% - var(--foto)), rgba(250,246,239,0) calc(100% - var(--foto) + 48px)); }
 }
 .pt-acoes { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: .3rem; }
 .pt-botao { padding: .9rem 1.5rem; border-radius: 999px; background: var(--salvia); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 8px 20px rgba(79, 122, 99, .25); }

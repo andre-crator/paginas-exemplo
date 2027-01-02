@@ -21,9 +21,11 @@
 .mc-hero-texto > p:not(.mc-sobre) { font-size: 1.1rem; color: #57534c; }
 .mc-sobre { font-size: .78rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--caramelo); }
 @media (max-width: 760px) {
-  .mc-hero { align-items: flex-start; min-height: 700px; }
-  .mc-hero-foto { object-position: 78% 100%; }
-  .mc-hero::after { background: linear-gradient(180deg, rgba(248,245,240,.97) 0%, rgba(248,245,240,.88) 42%, rgba(248,245,240,.1) 66%, rgba(248,245,240,0) 100%); }
+  /* Celular: texto em cima num fundo liso e a foto inteira numa faixa embaixo, sem véu por cima. */
+  .mc-hero { --foto: min(78vw, 420px); align-items: flex-start; min-height: 0; }
+  .mc-hero-texto { padding: 2.5rem 0 calc(var(--foto) + 1.5rem); }
+  .mc-hero-foto { top: auto !important; height: var(--foto) !important; object-position: 80% 35%; }
+  .mc-hero::after { background: linear-gradient(180deg, rgb(248,245,240) 0%, rgb(248,245,240) calc(100% - var(--foto)), rgba(248,245,240,0) calc(100% - var(--foto) + 48px)); }
 }
 .mc-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.3rem; margin-top: .3rem; }
 .mc-botao { padding: .95rem 1.7rem; background: var(--carvao); color: #fff; font-weight: 600; letter-spacing: .04em; text-decoration: none; }
