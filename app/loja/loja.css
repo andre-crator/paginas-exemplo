@@ -72,8 +72,12 @@
 .mc-passos p { color: #6b665e; }
 
 .mc-prova { background: var(--oliva); color: #f4f1ea; }
-.mc-prova-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 3.5rem 0; }
-.mc-prova p { color: #e3e0d4; margin-top: .4rem; }
+.mc-prova-in { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 2.5rem; padding: 4rem 0; }
+.mc-prova-foto { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.mc-prova-foto img { object-fit: cover; }
+.mc-prova-texto { display: grid; gap: 1rem; justify-items: start; }
+.mc-prova p { color: #e3e0d4; }
+@media (max-width: 860px) { .mc-prova-in { grid-template-columns: 1fr; gap: 1.6rem; } }
 
 .mc-rodape { padding: 2.2rem 0 6rem; background: var(--carvao); color: #bdb7ad; }
 .mc-rodape .wrap { display: grid; gap: .5rem; }

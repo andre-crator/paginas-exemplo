@@ -11,6 +11,7 @@ import vestido from "@/fotos/loja-vestido.webp";
 import bolsa from "@/fotos/loja-bolsa.webp";
 import brincos from "@/fotos/loja-brincos.webp";
 import lenco from "@/fotos/loja-lenco.webp";
+import boutique from "@/fotos/loja-boutique.webp";
 import "./loja.css";
 
 export const metadata: Metadata = {
@@ -105,11 +106,14 @@ export default function Loja() {
 
         <section className="mc-prova">
           <div className="wrap mc-prova-in">
-            <div>
+            <div className="mc-prova-foto">
+              <Image src={boutique} alt="Foto ilustrativa do interior da loja, com araras, espelho e poltrona" fill sizes="(max-width: 860px) 100vw, 55vw" placeholder="blur" />
+            </div>
+            <div className="mc-prova-texto">
               <h2>Prova com hora marcada</h2>
               <p>Separe as peças pelo WhatsApp e prove na loja, sem fila e com café.</p>
+              <WhatsButton label="Marcar um horário" />
             </div>
-            <WhatsButton label="Marcar um horário" />
           </div>
         </section>
       </main>
