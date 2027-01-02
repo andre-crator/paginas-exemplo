@@ -1,9 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 
 // Num site real, este botão abre o WhatsApp do negócio (wa.me/<número>).
 // Aqui não existe número: o botão só mostra um aviso.
+// O aviso vai direto para o <body> (createPortal): assim ele fica centralizado
+// na tela mesmo quando o botão está dentro de uma barra fixa, como a sacola da loja.
 export default function WhatsButton({ label = "Falar no WhatsApp", floating = false }: { label?: string; floating?: boolean }) {
   const [aviso, setAviso] = useState(false);
   return (
@@ -22,7 +25,7 @@ export default function WhatsButton({ label = "Falar no WhatsApp", floating = fa
         </svg>
         {!floating && <span>{label}</span>}
       </button>
-      {aviso && (
+      {aviso && createPortal(
         <div className="aviso" role="dialog" aria-modal="true" onClick={() => setAviso(false)}>
           <div className="aviso-card" onClick={(e) => e.stopPropagation()}>
             <p>
@@ -33,7 +36,8 @@ export default function WhatsButton({ label = "Falar no WhatsApp", floating = fa
               Entendi
             </button>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

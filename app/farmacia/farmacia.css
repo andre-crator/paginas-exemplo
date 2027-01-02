@@ -70,3 +70,4 @@
 .fm-rodape { padding: 2.2rem 0 5rem; background: #183f39; color: #cfe3de; }
 .fm-rodape .wrap { display: grid; gap: .3rem; }
 .fm-rodape .fm-marca { color: #fff; }
+.fm-pedido-in > div:first-child { display: grid; gap: .6rem; }

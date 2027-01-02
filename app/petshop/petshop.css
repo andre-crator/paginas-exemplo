@@ -65,3 +65,4 @@
 .pt-rodape { padding: 2.2rem 0 5rem; background: var(--salvia-escuro); color: #dce8e0; }
 .pt-rodape .wrap { display: grid; gap: .3rem; }
 .pt-rodape .pt-marca { color: #fff; }
+.pt-agendar-in > div:first-child { display: grid; gap: .6rem; }

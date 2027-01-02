@@ -66,8 +66,9 @@
 
 .mc-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { .mc-passos { grid-template-columns: 1fr; gap: 1.4rem; } }
-.mc-passos li { display: grid; gap: .45rem; padding-top: 1rem; border-top: 1px solid #d9d0c2; }
-.mc-num { font-family: var(--f-cormorant), Georgia, serif; font-size: 2rem; color: var(--caramelo); line-height: 1; }
+.mc-passos li { display: grid; align-content: start; gap: .45rem; padding-top: 1rem; border-top: 1px solid #d9d0c2; }
+/* lining-nums: a Cormorant desenha números "de texto" (o 2 é mais baixo que o 1 e o 3); isso os deixa da mesma altura e alinha os títulos. */
+.mc-num { font-family: var(--f-cormorant), Georgia, serif; font-size: 2rem; color: var(--caramelo); line-height: 1; font-variant-numeric: lining-nums; }
 .mc-passos h3 { font-size: 1.45rem; }
 .mc-passos p { color: #6b665e; }
 
