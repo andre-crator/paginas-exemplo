@@ -25,6 +25,14 @@ const exemplos = [
     texto: "Vitrine dos doces e formulário de encomenda para festas.",
     cor: "#c0587e",
   },
+  {
+    href: "/petshop",
+    nome: "Bosque Alto Pet",
+    tipo: "Pet shop",
+    servico: "Landing page com agendamento",
+    texto: "Banho e tosa, hotelzinho e loja, com formulário de agendamento.",
+    cor: "#4f7a63",
+  },
 ];
 
 export default function Indice() {
@@ -34,7 +42,7 @@ export default function Indice() {
         <p className="indice-rotulo">Portfólio de freelas · André Borges</p>
         <h1>Páginas de exemplo</h1>
         <p>
-          Três <strong>modelos de demonstração</strong> para negócios de Petrópolis,
+          <strong>Modelos de demonstração</strong> para negócios de Petrópolis,
           cada um mostrando um dos serviços que eu ofereço. Os negócios, pratos e preços não são reais.
         </p>
       </header>
