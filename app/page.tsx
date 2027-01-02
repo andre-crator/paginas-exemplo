@@ -33,6 +33,14 @@ const exemplos = [
     texto: "Banho e tosa, hotelzinho e loja, com formulário de agendamento.",
     cor: "#4f7a63",
   },
+  {
+    href: "/loja",
+    nome: "Maré Cinza",
+    tipo: "Loja de roupas e acessórios",
+    servico: "Catálogo com pedido pelo WhatsApp",
+    texto: "Categorias, coleção com sacola e pedido enviado pelo WhatsApp.",
+    cor: "#a8643a",
+  },
 ];
 
 export default function Indice() {
